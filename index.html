@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asadbek — Portfolio (Exclusive)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --az-bg-1:#0b0d12;
+    --az-bg-2:#111421;
+    --az-neon:#ffd369;
+    --az-cyan:#6cf3ff;
+    --az-pink:#ff72d2;
+    --az-muted:#a9afc3;
+    --az-white:#f7f8fb;
+    --az-glass:rgba(255,255,255,0.06);
+    --az-border:rgba(255,255,255,0.14);
+    --az-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color:var(--az-white);
+    background:
+      radial-gradient(1200px 600px at 120% -10%, rgba(255,114,210,.15), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(108,243,255,.10), transparent 60%),
+      linear-gradient(180deg, var(--az-bg-1), var(--az-bg-2));
+    overflow-x:hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  .az-nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:saturate(160%) blur(10px);
+    background:linear-gradient(180deg, rgba(15,18,29,.8), rgba(15,18,29,.35));
+    border-bottom:1px solid var(--az-border);
+  }
+  .az-nav-wrap{
+    max-width:1100px; margin:auto; display:flex; align-items:center; gap:18px;
+    padding:14px 18px;
+  }
+  .az-brand{
+    font-weight:800; letter-spacing:.5px;
+    background:linear-gradient(90deg, var(--az-neon), var(--az-cyan));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .az-spacer{flex:1}
+  .az-nav a{
+    color:var(--az-muted); text-decoration:none; padding:10px 12px; border-radius:10px;
+    transition:.2s ease;
+  }
+  .az-nav a:hover{ color:var(--az-white); background:var(--az-glass) }
+  .az-cta{
+    color:#0b0d12; background:var(--az-neon); border-radius:999px; padding:10px 16px; font-weight:700;
+    box-shadow:0 6px 16px rgba(255,211,105,.25); border:1px solid #ffe79d22;
+  }
+
+  /* ===== HERO ===== */
+  .az-hero{
+    position:relative; max-width:1100px; margin:40px auto 0; padding:60px 18px 30px;
+    display:grid; grid-template-columns:1.05fr .95fr; gap:28px;
+  }
+  .az-blob{
+    position:absolute; inset:auto; right:-120px; top:-120px; width:420px; height:420px; filter:blur(30px); opacity:.75;
+    background:conic-gradient(from 120deg, rgba(255,114,210,.55), rgba(108,243,255,.45), rgba(255,211,105,.6), rgba(255,114,210,.55));
+    border-radius:50% 60% 45% 55%/55% 45% 55% 45%;
+    animation:azBlob 12s ease-in-out infinite alternate;
+    pointer-events:none;
+  }
+  @keyframes azBlob{
+    0%{transform:rotate(0) scale(1)}
+    100%{transform:rotate(180deg) scale(1.12)}
+  }
+  .az-hero h1{
+    margin:0 0 10px; font-size:clamp(28px, 4vw, 48px); line-height:1.1;
+  }
+  .az-hero .az-type{
+    font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    color:var(--az-neon);
+    border-right:2px solid var(--az-neon); white-space:nowrap; overflow:hidden;
+  }
+  .az-hero p{color:var(--az-muted); max-width:64ch}
+
+  .az-hero-card{
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+    border:1px dashed var(--az-border);
+    border-radius:18px;
+    padding:20px; box-shadow:var(--az-shadow);
+    transform:skewY(-2deg) rotate(-.4deg);
+  }
+  .az-kpi{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px}
+  .az-kpi div{
+    background:var(--az-glass); border:1px solid var(--az-border); border-radius:14px; padding:12px; text-align:center
+  }
+  .az-kpi b{display:block; font-size:20px}
+  .az-hero-actions{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+  .az-btn{
+    padding:12px 18px; border-radius:12px; border:1px solid var(--az-border); background:var(--az-glass); color:var(--az-white);
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:.2s ease;
+  }
+  .az-btn:hover{transform:translateY(-2px); border-color:var(--az-neon); box-shadow:0 8px 20px rgba(255,211,105,.14)}
+  .az-btn--primary{ background:linear-gradient(90deg, var(--az-cyan), var(--az-neon)); color:#061016; font-weight:800 }
+
+  /* ===== MARQUEE ===== */
+  .az-marquee{
+    margin:32px 0; border-block:1px solid var(--az-border); background:rgba(255,255,255,.03);
+    mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+  .az-marquee-track{
+    display:flex; gap:38px; padding:14px 0; width:max-content; animation:azMove 18s linear infinite;
+    white-space:nowrap; color:var(--az-muted)
+  }
+  @keyframes azMove{to{transform:translateX(-50%)}}
+
+  /* ===== PROJECTS ===== */
+  .az-section{max-width:1100px; margin:60px auto; padding:0 18px}
+  .az-title{
+    font-size:clamp(22px,3vw,34px); margin:0 0 10px; letter-spacing:.4px
+  }
+  .az-sub{color:var(--az-muted); margin:0 0 18px}
+
+  .az-grid{
+    display:grid; grid-template-columns:repeat(12,1fr); gap:18px;
+  }
+  .az-card{
+    grid-column:span 4; position:relative; border-radius:18px; overflow:hidden; isolation:isolate;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border:1px solid var(--az-border); box-shadow:var(--az-shadow);
+    transition:.25s ease; transform:skewY(-1.5deg);
+  }
+  .az-card:hover{ transform:skewY(-1.5deg) translateY(-6px) }
+  .az-card::after{
+    content:""; position:absolute; inset:auto -20% -20% auto; width:120px; height:120px; filter:blur(18px); opacity:.35;
+    background:conic-gradient(from 60deg, var(--az-pink), var(--az-cyan), var(--az-neon), var(--az-pink));
+    border-radius:50%;
+    transform:rotate(20deg);
+  }
+  .az-card-ill{
+    aspect-ratio: 16/9;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 6px, transparent 6px 12px),
+      radial-gradient(400px 120px at 80% 0, rgba(255,211,105,.22), transparent 70%),
+      linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+  }
+  .az-card-body{ padding:16px 16px 18px }
+  .az-chip{
+    display:inline-block; padding:6px 10px; font-size:12px; border-radius:999px;
+    color:#051017; background:linear-gradient(90deg, var(--az-neon), var(--az-cyan)); font-weight:800;
+  }
+  .az-card h3{margin:10px 0 6px}
+  .az-card p{margin:0 0 12px; color:var(--az-muted)}
+  .az-links{display:flex; gap:10px; flex-wrap:wrap}
+  .az-link{font-weight:700; text-decoration:none; color:var(--az-neon)}
+  .az-link:hover{text-decoration:underline}
+
+  /* ===== CONTACT (split glass) ===== */
+  .az-contact{
+    display:grid; grid-template-columns:1.1fr .9fr; gap:22px;
+    background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+    border:1px solid var(--az-border); border-radius:22px; padding:22px; box-shadow:var(--az-shadow)
+  }
+  .az-c-card{
+    background:var(--az-glass); border:1px solid var(--az-border); border-radius:16px; padding:18px
+  }
+  .az-c-card b{color:var(--az-neon)}
+  .az-line{height:1px; background:linear-gradient(90deg, transparent, var(--az-border), transparent); margin:12px 0}
+
+  .az-input{
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--az-border);
+    background:rgba(255,255,255,.04); color:var(--az-white); outline:none; transition:.2s;
+  }
+  .az-input:focus{ border-color:var(--az-neon); box-shadow:0 0 0 4px rgba(255,211,105,.14) }
+  .az-textarea{min-height:120px; resize:vertical}
+  .az-send{
+    width:100%; padding:12px 16px; border:0; border-radius:12px; cursor:pointer; font-weight:800;
+    background:linear-gradient(90deg, var(--az-pink), var(--az-neon)); color:#0b0d12;
+    box-shadow:0 8px 18px rgba(255,114,210,.25); transition:.22s ease;
+  }
+  .az-send:hover{ transform:translateY(-2px) }
+
+  /* ===== FOOTER ===== */
+  .az-footer{
+    margin:60px 0 24px; text-align:center; color:var(--az-muted)
+  }
+  .az-social{display:flex; justify-content:center; gap:12px; margin:10px 0 0}
+  .az-social a{
+    width:38px; height:38px; display:grid; place-items:center;
+    border-radius:10px; background:var(--az-glass); border:1px solid var(--az-border);
+    color:var(--az-white); text-decoration:none; transition:.2s
+  }
+  .az-social a:hover{ transform:translateY(-2px); border-color:var(--az-neon) }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    .az-hero{grid-template-columns:1fr}
+    .az-contact{grid-template-columns:1fr}
+    .az-card{grid-column:span 6}
+  }
+  @media (max-width:640px){
+    .az-card{grid-column:span 12}
+  }
+
+  /* ===== BACKDROP GRID (parallax dots) ===== */
+  .az-dots{
+    position:fixed; inset:0; pointer-events:none; opacity:.15; mix-blend-mode:soft-light;
+    background-image:
+      radial-gradient(circle at center, #fff 1px, transparent 1px);
+    background-size:22px 22px;
+    transform:translateZ(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- subtle parallax dots -->
+<div class="az-dots"></div>
+
+<header class="az-nav">
+  <div class="az-nav-wrap">
+    <div class="az-brand">ASADBEK</div>
+    <nav class="az-spacer"></nav>
+    <a href="#about">Haqimda</a>
+    <a href="#projects">Loyihalar</a>
+    <a href="#contact" class="az-cta">Bog‘lanish</a>
+  </div>
+</header>
+
+<section class="az-hero" id="about">
+  <div>
+    <h1>Salom 👋, men Asadbek</h1>
+    <div class="az-type" id="azType"></div>
+    <p>
+      Men zamonaviy, tez va estetika bilan boyitilgan veb-sahifalarni yaratishga ixtisoslashganman.
+      Kodim soddalik, aniqlik va foydalanuvchi tajribasini birlashtiradi.
+    </p>
+    <div class="az-hero-actions">
+      <a class="az-btn az-btn--primary" href="#projects">Loyihalarimni ko‘rish</a>
+      <a class="az-btn" href="#contact">Bog‘lanish</a>
+    </div>
+    <div class="az-kpi">
+      <div><b>200+</b><small>Mini-loyihalar</small></div>
+      <div><b>100K+</b><small>Satrlik tajriba</small></div>
+      <div><b>2025</b><small>Yangi maqsadlar</small></div>
+    </div>
+  </div>
+  <div class="az-hero-card">
+    <div class="az-blob"></div>
+    <h3 style="margin:0 0 8px">Qisqa bio</h3>
+    <p class="az-sub" style="margin:0">Veb dasturchi • Yaratuvchi • Dizayn ixlosmandi</p>
+    <div class="az-line"></div>
+    <ul style="list-style:none; padding:0; margin:0; display:grid; gap:8px">
+      <li>⚡ Frontend: HTML, CSS (SCSS), JS (ES6+)</li>
+      <li>🎨 UI tafakkur: typografiya, ritm, kontrast</li>
+      <li>🚀 Maqsad: tez, ixcham, nafis interfeys</li>
+    </ul>
+  </div>
+</section>
+
+<div class="az-marquee" aria-hidden="true">
+  <div class="az-marquee-track">
+    <span>HTML • CSS • JS • Performance • Accessibility • UX • Animations • Components • </span>
+    <span>HTML • CSS • JS • Performance • Accessibility • UX • Animations • Components • </span>
+  </div>
+</div>
+
+<main class="az-section" id="projects">
+  <h2 class="az-title">Mening loyihalarim</h2>
+  <p class="az-sub">Pastdagi kartochkalar maxsus “diagonal” kompozitsiyada — har biri hover’da mayin siljiydi.</p>
+
+  <div class="az-grid">
+    <!-- Card 1 -->
+    <article class="az-card">
+      <img src="https://4.bp.blogspot.com/-wbpCIn69T9M/VxwuJRqnOaI/AAAAAAAAAHs/xGYn6Nhi0BIUDs-N1IKEH9_b8-hw7uOtACLcB/s400/0%2B%25282j%2529.jpg" alt="Landing page dizayn">
+      <div class="az-card-body">
+        <span class="az-chip">HTML • CSS • JS</span>
+        <h3>Cafe</h3>
+        <p>Ichimliklar cafesi 123456</p>
+        <div class="az-links">
+          <a class="az-link" href="https://education.t8s.ru/File/Download/201004">Kodni ko‘rish</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="az-card">
+      <img src="https://www.speedrun.com/static/user/8l36r978/image.jpg?v=6bb9f86" alt="Landing page dizayn">
+      <div class="az-card-body">
+        <span class="az-chip">Game • JS</span>
+        <h3>Tosh–Qaychi–Qog‘oz mini-o‘yini</h3>
+        <p>Oddiy, tez va reaksiyaga boy o‘yin — minimalizm ruhida yozilgan.</p>
+        <div class="az-links">
+          <a class="az-link" href="https://education.t8s.ru/File/Download/192469">Kodni ko‘rish</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="az-card">
+      <img src="https://minzhil.mosreg.ru/upload/files/l/E/400/lEfAyPXQi5S7eZKmpAi0ESK8Gbtwz609W7KZwy6HBJoLuzBbbEONXjBRpBYQJoC9Ma1WjNXvmTaq2007jdgXTcdZsEeJ1Mr7.jpg" alt="Landing page dizayn">
+      <div class="az-card-body">
+        <span class="az-chip">Portfolio</span>
+        <h3>Shaxsiy “Home” sahifa</h3>
+        <p>Sizga mos minimal landing: ritmga ega tipografiya, toza grid, neon aksentlar.</p>
+        <div class="az-links">
+          <a class="az-link" href="https://education.t8s.ru/File/Download/201004">Kodni ko‘rish</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<section class="az-section" id="contact">
+  <h2 class="az-title">Bog‘lanish</h2>
+  <p class="az-sub">Chapda aloqa ma’lumoti, o‘ngda xabar yuborish formasi (neon-gradient tugma bilan).</p>
+
+  <div class="az-contact">
+    <div class="az-c-card">
+      <h3 style="margin:0 0 8px">Aloqa</h3>
+      <div class="az-line"></div>
+      <p style="margin:0 0 10px">Savolingiz yoki taklifingiz bo‘lsa, bemalol yozing.</p>
+      <p style="margin:0"><b>Email:</b> asadbek@example.com</p>
+      <p style="margin:4px 0 0"><b>Telefon:</b> +998 90 123 45 67</p>
+      <p style="margin:4px 0 0"><b>Manzil:</b> O‘zbekiston</p>
+    </div>
+
+    <form class="az-c-card" id="azForm">
+      <label for="name">Ism</label>
+      <input id="name" class="az-input" type="text" placeholder="Ismingiz" required>
+      <div style="height:8px"></div>
+      <label for="email">Email</label>
+      <input id="email" class="az-input" type="email" placeholder="Emailingiz" required>
+      <div style="height:8px"></div>
+      <label for="msg">Xabar</label>
+      <textarea id="msg" class="az-input az-textarea" placeholder="Xabar yozing..." required></textarea>
+      <div style="height:12px"></div>
+      <button class="az-send" type="submit">📨 Yuborish</button>
+      <p id="azNote" style="margin:10px 0 0; color:var(--az-muted); display:none">Xabaringiz qabul qilindi ✅</p>
+    </form>
+  </div>
+</section>
+
+<footer class="az-footer">
+  <div>© 2025 Asadbek. Ushbu dizayn va kod — <b>eksklyuziv</b>.</div>
+  <div class="az-social">
+    <a href="#" aria-label="Telegram">TG</a>
+    <a href="#" aria-label="GitHub">GH</a>
+    <a href="#" aria-label="Email">@</a>
+  </div>
+</footer>
+
+<script>
+  /* ===== Simple smooth scroll for internal links ===== */
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const id = a.getAttribute('href');
+      const el = document.querySelector(id);
+      if(el){
+        e.preventDefault();
+        window.scrollTo({top: el.offsetTop - 64, behavior:'smooth'});
+      }
+    });
+  });
+
+  /* ===== Typewriter (exclusive mini engine) ===== */
+  const lines = [
+    "Veb dasturchi · Dizayner · Yaratuvchi",
+    "Neon + Glass + Minimal ritm",
+    "Tezkor va nafis interfeyslar"
+  ];
+  const el = document.getElementById('azType');
+  let li = 0, ci = 0, del = false;
+
+  function tick(){
+    const text = lines[li];
+    if(!del){
+      ci++;
+      el.textContent = text.slice(0, ci);
+      if(ci === text.length){ del = true; setTimeout(tick, 1200); return; }
+    }else{
+      ci--;
+      el.textContent = text.slice(0, ci);
+      if(ci === 0){ del = false; li = (li+1)%lines.length }
+    }
+    const speed = del ? 28 : 36;
+    setTimeout(tick, speed + Math.random()*20);
+  }
+  tick();
+
+  /* ===== Contact dummy submit ===== */
+  const form = document.getElementById('azForm');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    form.reset();
+    const note = document.getElementById('azNote');
+    note.style.display='block';
+    note.animate([{opacity:0},{opacity:1}],{duration:240, fill:'forwards'});
+  });
+
+  /* ===== Subtle parallax for dots ===== */
+  const dots = document.querySelector('.az-dots');
+  window.addEventListener('scroll', ()=>{
+    const y = window.scrollY * .05;
+    dots.style.transform = `translateY(${y}px)`;
+  }, {passive:true});
+</script>
+</body>
+</html>
